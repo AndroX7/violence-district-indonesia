@@ -2873,3 +2873,28 @@ body.is-ready .hero__title .line > span {
     transform: none;
   }
 }
+
+/* ---------- prerendered SEO snapshot (visible only if JS never runs) ---------- */
+.seo-page {
+  padding-top: 40px;
+  padding-bottom: 80px;
+  color: var(--muted);
+}
+.seo-page nav {
+  margin-bottom: 16px;
+}
+.seo-page a {
+  color: var(--accent);
+}
+.seo-page h1,
+.seo-page h2,
+.seo-page h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+}
+.seo-page img {
+  max-width: 320px;
+  height: auto;
+}

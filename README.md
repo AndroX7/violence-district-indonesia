@@ -9,14 +9,14 @@ Website komunitas VDID — **React 19 + TypeScript + Vite + three.js (WebGL)**.
 | `/killers` | `assets/killer_introduction` | Stage 3D dengan efek burn/dissolve, roster, dossier: Lore · Power (+ Mask Roulette) · Perks (toggle Tier I/II/III) · Tips |
 | `/items` | `assets/item_introduction` | Item sebagai relic 3D yang bisa diputar, pencarian, cooldown, tips |
 
-Pilihan killer/item/turnamen tersimpan di hash URL, jadi bisa di-share: `/killers#the_veil`, `/items#flashlight`.
+Setiap killer dan item punya URL sendiri: `/killers/the-veil`, `/items/flashlight` (link lama `#the_veil` otomatis dialihkan).
 
 ## Perintah
 
 ```bash
 npm install
 npm run dev        # proses aset + dev server → http://localhost:5173
-npm run build      # proses aset + typecheck + build produksi ke dist/
+npm run build      # proses aset + typecheck + build produksi + prerender SEO ke dist/
 npm run preview    # serve hasil build
 npm run typecheck
 ```
@@ -46,6 +46,14 @@ src/
 
 Setiap scene three.js adalah fungsi `create…()` yang mengembalikan handle dengan `dispose()`; komponen React membuatnya di `useEffect` dan membersihkannya saat unmount, jadi konteks WebGL tidak bocor saat pindah halaman.
 
+## SEO
+
+`npm run build` menjalankan `scripts/prerender.mjs` setelah Vite. Script ini membuat file HTML statis untuk **setiap route** (home, tournament, 9 killer, 11 item, halaman daftar) berisi title, meta description, canonical, Open Graph/Twitter card, JSON-LD (Organization, WebSite, BreadcrumbList, ItemList) dan konten teks yang bisa dibaca crawler tanpa JavaScript. Ikut dibuat juga `sitemap.xml`, `robots.txt` dan `404.html` (status 404 asli, `noindex`).
+
+- Metadata semua halaman ada di satu tempat: `src/seo/meta.js` (dipakai app dan prerender).
+- Domain untuk canonical/sitemap diambil dari env `SITE_URL`, lalu dari domain produksi Vercel (`VERCEL_PROJECT_PRODUCTION_URL`, otomatis mengikuti custom domain), lalu fallback `https://violence-district-indonesia.vercel.app`.
+- Favicon, apple-touch-icon, icon PWA dan `og-image.jpg` (1200×630) dibuat otomatis dari logo di `assets/landing_page`.
+
 ## Deploy
 
-Ini SPA statis: deploy folder `dist/` setelah `npm run build`. Fallback SPA sudah disiapkan untuk Netlify (`public/_redirects`) dan Vercel (`vercel.json`). Untuk hosting lain, arahkan semua route ke `index.html`.
+Deploy ke Vercel (preset Vite, output `dist`). `vercel.json` mengaktifkan `cleanUrls` sehingga `/killers/the-veil` dilayani dari `dist/killers/the-veil.html`, dan URL yang tidak ada mendapat `404.html`.

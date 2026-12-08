@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, type RefObject } from 'react';
-import { useNavigate, type To } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, type To } from 'react-router-dom';
 import type { Ambient } from '../three/ambient';
-import { prefersReducedMotion } from '../lib/site';
+import { data, prefersReducedMotion, wrap } from '../lib/site';
+import { metaFor, routes, slugOf } from '../seo/meta';
 
 /* ---------- reveal on scroll ---------- */
 const revealIO =
@@ -54,12 +55,70 @@ export function useTransitionNavigate() {
   );
 }
 
-/* ---------- misc ---------- */
-export function useDocumentTitle(title: string) {
-  useEffect(() => {
-    document.title = title;
-  }, [title]);
+/* ---------- SEO ---------- */
+function upsertHead(selector: string, create: () => HTMLElement, attr: string, value: string) {
+  let el = document.head.querySelector<HTMLElement>(selector);
+  if (!el) {
+    el = create();
+    document.head.append(el);
+  }
+  el.setAttribute(attr, value);
 }
+const metaTag = (key: 'name' | 'property', name: string, content: string) =>
+  upsertHead(
+    `meta[${key}="${name}"]`,
+    () => {
+      const m = document.createElement('meta');
+      m.setAttribute(key, name);
+      return m;
+    },
+    'content',
+    content,
+  );
+const knownPaths = new Set(routes(data).map((r) => r.path));
+
+/**
+ * Keep <title>, description, canonical and OG tags in sync with the route during
+ * client-side navigation (the prerendered HTML already has them for first load).
+ */
+export function useSeo() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const path = pathname.replace(/\/+$/, '') || '/';
+    const known = knownPaths.has(path);
+    const m = metaFor(data, path);
+    const title = known ? m.title : 'Page not found | VDID';
+    document.title = title;
+    metaTag('name', 'description', m.description);
+    metaTag('name', 'robots', known ? 'index, follow, max-image-preview:large' : 'noindex, follow');
+    metaTag('property', 'og:title', title);
+    metaTag('property', 'og:description', m.description);
+    metaTag('property', 'og:url', location.origin + m.path);
+    if (known) upsertHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', location.origin + m.path);
+    else document.head.querySelector('link[rel="canonical"]')?.remove();
+  }, [pathname]);
+}
+
+/**
+ * Selection backed by a URL slug: /killers/the-veil. Returns the selected index,
+ * a `select(i)` that updates the URL, and a redirect target for old `#id` links
+ * or unknown slugs.
+ */
+export function useSlugSelection(list: { id: string }[], base: string) {
+  const { slug } = useParams();
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const found = slug ? list.findIndex((x) => slugOf(x.id) === slug) : 0;
+  const legacy = !slug && hash ? list.find((x) => `#${x.id}` === hash) : undefined;
+  const redirect = legacy ? `${base}/${slugOf(legacy.id)}` : found < 0 ? base : null;
+  const select = useCallback(
+    (i: number) => navigate(`${base}/${slugOf(list[wrap(i, list.length)].id)}`, { replace: true }),
+    [navigate, list, base],
+  );
+  return { index: Math.max(0, found), select, redirect };
+}
+
+/* ---------- misc ---------- */
 
 /** Set a CSS custom property on <body> while mounted (per-page accent colours). */
 export function useBodyVar(name: string, value: string) {

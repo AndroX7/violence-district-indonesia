@@ -3,3 +3,8 @@ dist/
 .DS_Store
 public/media/
 src/data/generated.ts
+public/favicon-32.png
+public/apple-touch-icon.png
+public/icon-192.png
+public/icon-512.png
+public/og-image.jpg

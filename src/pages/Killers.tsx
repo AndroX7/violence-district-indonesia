@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Rich, SplitTitle, Tabs } from '../components/ui';
 import type { Killer, Skill } from '../data/types';
-import { replaceHash, useAmbientColors, useArrowKeys, useBodyVar, useDocumentTitle, useReveal } from '../hooks';
+import { useAmbientColors, useArrowKeys, useBodyVar, useReveal, useSlugSelection } from '../hooks';
 import { blocks, inline, tipCount } from '../lib/format';
 import { killers, prefersReducedMotion, sizes, wrap } from '../lib/site';
+import { slugOf } from '../seo/meta';
 import { createKillerStage, type KillerStage } from '../three/killerStage';
 
 /* Presentation-only accent per killer (falls back to a hue from the id). */
@@ -28,7 +29,6 @@ export function accentOf(k: Killer) {
 }
 
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
-const indexFromHash = (hash: string) => Math.max(0, killers.findIndex((k) => `#${k.id}` === hash));
 
 function summary(k: Killer) {
   if (k.description.length) return k.description.length > 3 ? k.description.slice(0, 2).join(' ') : k.description[0];
@@ -44,35 +44,24 @@ const TABS: { id: TabId; label: string }[] = [
 ];
 
 export default function Killers() {
-  const { hash } = useLocation();
-  const [index, setIndex] = useState(() => indexFromHash(hash));
+  const { index, select, redirect } = useSlugSelection(killers, '/killers');
   const [tab, setTab] = useState<TabId>('lore');
   const k = killers[index];
   const accent = accentOf(k);
 
-  useDocumentTitle(`${k.name} — VDID Killers`);
   useAmbientColors(accent, '#12060c');
   useBodyVar('--k', accent);
 
-  const select = useCallback((i: number) => {
-    const n = wrap(i, killers.length);
-    setIndex(n);
-    replaceHash(killers[n].id);
-  }, []);
   const indexRef = useRef(index);
   indexRef.current = index;
   const prev = useCallback(() => select(indexRef.current - 1), [select]);
   const next = useCallback(() => select(indexRef.current + 1), [select]);
   useArrowKeys(prev, next);
 
-  // Router-driven hash changes (e.g. clicking a killer in the landing orbit).
-  useEffect(() => {
-    const i = killers.findIndex((x) => `#${x.id}` === hash);
-    if (i > -1) setIndex(i);
-  }, [hash]);
-
   const root = useRef<HTMLDivElement>(null);
   useReveal(root, [index, tab]);
+
+  if (redirect) return <Navigate to={redirect} replace />;
 
   return (
     <div className="killers-page" ref={root}>
@@ -118,7 +107,7 @@ export default function Killers() {
         </div>
       </section>
 
-      <Roster index={index} onSelect={select} />
+      <Roster index={index} />
 
       <section className="section dossier" id="dossier">
         <div className="wrap">
@@ -187,7 +176,7 @@ function Stage({ killer, accent, onSwipe }: { killer: Killer; accent: string; on
   );
 }
 
-function Roster({ index, onSelect }: { index: number; onSelect(i: number): void }) {
+function Roster({ index }: { index: number }) {
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = rail.current;
@@ -196,14 +185,14 @@ function Roster({ index, onSelect }: { index: number; onSelect(i: number): void 
   }, [index]);
   return (
     <section className="wrap k-rail-wrap" aria-label="Killer roster">
-      <div className="k-rail" role="list" ref={rail} style={css({ '--n': killers.length })}>
+      <nav className="k-rail" ref={rail} style={css({ '--n': killers.length })} aria-label="Killers">
         {killers.map((k, i) => (
-          <button key={k.id} className="k-thumb" type="button" role="listitem" data-i={i} style={css({ '--c': accentOf(k) })} aria-label={k.name} aria-current={i === index} onClick={() => onSelect(i)}>
+          <Link key={k.id} to={`/killers/${slugOf(k.id)}`} replace className="k-thumb" data-i={i} style={css({ '--c': accentOf(k) })} aria-label={k.name} aria-current={i === index ? 'page' : undefined}>
             {k.icon && <img src={k.icon} alt="" loading="lazy" />}
             <span>{k.name.replace(/^The /, '')}</span>
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
     </section>
   );
 }

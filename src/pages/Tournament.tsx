@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { DiscordButton, Tabs, useLightbox } from '../components/ui';
 import type { Team, TournamentEvent, Winner } from '../data/types';
-import { replaceHash, useAmbientColors, useDocumentTitle, useReveal } from '../hooks';
+import { replaceHash, useAmbientColors, useReveal } from '../hooks';
 import { site, sizes, tournament } from '../lib/site';
 import { createCarousel, type Carousel } from '../three/carousel3d';
 import { createTournamentEmblem } from '../three/tournamentEmblem';
@@ -14,7 +14,6 @@ const allPlayers = allTeams.reduce((n, t) => n + t.members.length, 0);
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
 
 export default function Tournament() {
-  useDocumentTitle('VDID Tournament — Hall of Champions');
   useAmbientColors('#3fe3d2', '#f7c65a');
   const { hash } = useLocation();
   const [eventId, setEventId] = useState(() => (events.find((t) => `#${t.id}` === hash) ?? events[0]).id);
@@ -328,7 +327,7 @@ function Tba({ event }: { event: TournamentEvent }) {
       <p className="lead">
         {organizer ? (
           <>
-            A collab tournament with <b style={{ color: 'var(--text)' }}>{organizer}</b> as the organizer.
+            Organized by <b style={{ color: 'var(--text)' }}>{organizer}</b>.
           </>
         ) : (
           'Details for this tournament are on the way.'

@@ -2,12 +2,12 @@
   "name": "vdid-official",
   "version": "2.0.0",
   "private": true,
-  "description": "Violence District Indonesia (VDID) community website — React + TypeScript + three.js",
+  "description": "Violence District Indonesia (VDID) community website \u2014 React + TypeScript + three.js",
   "type": "module",
   "scripts": {
     "assets": "node scripts/build-assets.mjs",
     "dev": "npm run assets && vite",
-    "build": "npm run assets && tsc -b && vite build",
+    "build": "npm run assets && tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b"
   },

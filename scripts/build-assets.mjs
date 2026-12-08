@@ -25,12 +25,12 @@ const NAME_OVERRIDES = {
   crb_phantom: 'CRB Phantom',
   our_first_tournament: 'VDID Tournament #1',
   collabs_with_brotherhood_as_their_organizer: 'Brotherhood × VDID',
-  collabs_with_kwa_limited_as_their_organizer: 'KWA Limited × VDID',
+  collabs_with_kwa_limited_as_their_organizer: 'KWA FEST TOURNAMENT BY KWA LIMITED',
 };
 const TOURNAMENT_SUBTITLES = {
   our_first_tournament: 'Our first tournament',
   collabs_with_brotherhood_as_their_organizer: 'Collab tournament · organized by Brotherhood',
-  collabs_with_kwa_limited_as_their_organizer: 'Collab tournament · organized by KWA Limited',
+  collabs_with_kwa_limited_as_their_organizer: 'ORGANIZED BY STAFF VDID',
 };
 const PLACES = [
   { id: 'first_place', label: '1st Place', rank: 1 },
@@ -369,6 +369,60 @@ async function buildItems() {
   return items;
 }
 
+/* ---------- icons + share image ---------- */
+async function buildIcons() {
+  const dir = path.join(ASSETS, 'landing_page');
+  const logoFile = (await files(dir, '.png'))[0];
+  if (!logoFile) return;
+  const logo = path.join(dir, logoFile);
+  const pub = path.join(ROOT, 'public');
+  // The logo has dark baked-in corners; crop 3% so icons get clean edges.
+  const meta = await sharp(logo).metadata();
+  const inset = Math.round(Math.min(meta.width, meta.height) * 0.03);
+  const square = await sharp(logo)
+    .extract({ left: inset, top: inset, width: meta.width - inset * 2, height: meta.height - inset * 2 })
+    .resize(1024, 1024, { fit: 'cover' })
+    .png()
+    .toBuffer();
+  for (const [name, size] of [
+    ['favicon-32.png', 32],
+    ['apple-touch-icon.png', 180],
+    ['icon-192.png', 192],
+    ['icon-512.png', 512],
+  ]) {
+    await sharp(square).resize(size, size).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(path.join(pub, name));
+  }
+
+  // 1200×630 social share image: logo on the site's dark gradient (no text, so no font dependency).
+  const W = 1200;
+  const H = 630;
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#0f3b4a"/><stop offset="0.55" stop-color="#081325"/><stop offset="1" stop-color="#04060b"/>
+        </radialGradient>
+        <radialGradient id="h" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#3fe3d2" stop-opacity="0.45"/><stop offset="1" stop-color="#3b6dff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g)"/>
+      <circle cx="${W / 2}" cy="${H / 2}" r="300" fill="url(#h)"/>
+    </svg>`,
+  );
+  const L = 440;
+  const rounded = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${L}"><rect width="${L}" height="${L}" rx="${L * 0.18}"/></svg>`);
+  const logoTile = await sharp(square)
+    .resize(L, L)
+    .composite([{ input: rounded, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  await sharp(bg)
+    .composite([{ input: logoTile, left: (W - L) / 2, top: (H - L) / 2 }])
+    .jpeg({ quality: 86, mozjpeg: true })
+    .toFile(path.join(pub, 'og-image.jpg'));
+}
+
 /* ---------- main ---------- */
 async function main() {
   const t0 = Date.now();
@@ -394,6 +448,13 @@ async function main() {
       `import type { SiteData } from './types';\n\n` +
       `const data: SiteData = ${JSON.stringify(data, null, 2)};\n\nexport default data;\n`,
   );
+
+  // Plain JSON copy for scripts/prerender.mjs (Node can't import the .ts file).
+  const cache = path.join(ROOT, 'node_modules', '.cache', 'vdid');
+  await mkdir(cache, { recursive: true });
+  await writeFile(path.join(cache, 'data.json'), JSON.stringify(data));
+
+  await buildIcons();
 
   const teams = data.tournament.history.reduce((n, t) => n + t.participants.length, 0);
   console.log(

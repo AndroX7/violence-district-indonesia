@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
 import { CountUp, DiscordButton, TransitionLink } from '../components/ui';
 import type { Killer } from '../data/types';
-import { useAmbientColors, useDocumentTitle, useReveal, useTransitionNavigate } from '../hooks';
+import { useAmbientColors, useReveal, useTransitionNavigate } from '../hooks';
+import { slugOf } from '../seo/meta';
 import { items, killers, sizes, site, tournament } from '../lib/site';
 import { createHeroScene } from '../three/heroScene';
 
@@ -17,7 +18,6 @@ const PILLARS: { icon: IconName; title: string; text: string }[] = [
 ];
 
 export default function Home() {
-  useDocumentTitle('VDID — Violence District Indonesia');
   useAmbientColors('#3fe3d2', '#3b6dff');
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
@@ -129,7 +129,7 @@ function Hero() {
           tip.current.style.top = `${y}px`;
         }
       },
-      onSelect: (k) => go({ pathname: '/killers', hash: `#${k.id}` }),
+      onSelect: (k) => go(`/killers/${slugOf(k.id)}`),
     });
     if (!scene) setNoGl(true);
     return () => scene?.dispose();
@@ -156,10 +156,11 @@ function Hero() {
           <span className="eyebrow">Indonesia · Community</span>
           <h1 className="h-display hero__title">
             {['Violence', 'District', 'Indonesia'].map((w, i) => (
+              // The trailing space keeps the heading readable as "Violence District Indonesia" for crawlers.
               <span className="line" key={w}>
                 <span className={i === 1 ? 'grad-text' : undefined} style={{ '--d': i } as React.CSSProperties}>
                   {w}
-                </span>
+                </span>{' '}
               </span>
             ))}
           </h1>

@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AmbientContext } from '../hooks';
+import { AmbientContext, useSeo } from '../hooks';
 import { finePointer, PAGES, prefersReducedMotion, site } from '../lib/site';
 import { createAmbient, type Ambient } from '../three/ambient';
 import { DiscordButton, LightboxProvider, TransitionLink } from './ui';
@@ -15,6 +15,10 @@ export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  // Top-level section ("killers" for /killers/the-veil): switching killers must not reset scroll.
+  const section = pathname.split('/')[1] ?? '';
+  useSeo();
+  const isActive = (to: string) => (to === '/' ? pathname === '/' : `/${section}` === to);
 
   /* ambient background lives for the whole session */
   useEffect(() => {
@@ -27,6 +31,7 @@ export default function Layout() {
 
   /* curtain: fade out once loaded; after each route change, drop it and reset scroll */
   useEffect(() => {
+    document.getElementById('boot')?.remove();
     const ready = () => requestAnimationFrame(() => document.body.classList.add('is-ready'));
     if (document.readyState === 'complete') ready();
     else addEventListener('load', ready, { once: true });
@@ -36,8 +41,10 @@ export default function Layout() {
   useEffect(() => {
     document.body.classList.remove('is-leaving');
     setMenuOpen(false);
-    if (!location.hash) scrollTo(0, 0);
   }, [pathname]);
+  useEffect(() => {
+    if (!location.hash) scrollTo(0, 0);
+  }, [section]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(scrollY > 30);
@@ -72,7 +79,7 @@ export default function Layout() {
               </TransitionLink>
               <nav className="nav__links" aria-label="Main">
                 {PAGES.map((p) => (
-                  <TransitionLink key={p.id} to={p.to} className={`nav__link${pathname === p.to ? ' is-active' : ''}`} aria-current={pathname === p.to ? 'page' : undefined}>
+                  <TransitionLink key={p.id} to={p.to} className={`nav__link${isActive(p.to) ? ' is-active' : ''}`} aria-current={isActive(p.to) ? 'page' : undefined}>
                     {p.label}
                   </TransitionLink>
                 ))}
@@ -97,7 +104,7 @@ export default function Layout() {
 
           <div className="menu" id="menu" aria-hidden={!menuOpen}>
             {PAGES.map((p, i) => (
-              <TransitionLink key={p.id} to={p.to} className={`menu__link${pathname === p.to ? ' is-active' : ''}`} style={{ transitionDelay: `${0.12 + i * 0.06}s` }} onClick={() => pathname === p.to && setMenuOpen(false)}>
+              <TransitionLink key={p.id} to={p.to} className={`menu__link${isActive(p.to) ? ' is-active' : ''}`} style={{ transitionDelay: `${0.12 + i * 0.06}s` }} onClick={() => pathname === p.to && setMenuOpen(false)}>
                 <small>0{i + 1}</small>
                 {p.label}
               </TransitionLink>

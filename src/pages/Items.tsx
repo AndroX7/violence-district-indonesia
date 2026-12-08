@@ -1,32 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Rich, SplitTitle, Tabs } from '../components/ui';
 import type { Item } from '../data/types';
-import { replaceHash, useAmbientColors, useArrowKeys, useBodyVar, useDocumentTitle, useReveal } from '../hooks';
+import { useAmbientColors, useArrowKeys, useBodyVar, useReveal, useSlugSelection } from '../hooks';
 import { blocks, findCooldown, inline, tipCount } from '../lib/format';
-import { items, prefersReducedMotion, wrap } from '../lib/site';
+import { items, prefersReducedMotion } from '../lib/site';
+import { slugOf } from '../seo/meta';
 import { createItemRelic, type ItemRelic } from '../three/itemRelic';
 
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
 const haystack = items.map((it) => [it.name, ...it.description, it.quote, ...it.tips.flatMap((s) => s.items)].join(' ').toLowerCase());
 
 export default function Items() {
-  const { hash } = useLocation();
-  const [index, setIndex] = useState(() => Math.max(0, items.findIndex((it) => `#${it.id}` === hash)));
+  const { index, select, redirect } = useSlugSelection(items, '/items');
   const [query, setQuery] = useState('');
   const it = items[index];
   const accent = it.accent ?? '#3fe3d2';
 
-  useDocumentTitle(`${it.name} — VDID Items`);
   useAmbientColors(accent, '#0b1a2e');
   useBodyVar('--i', accent);
 
-  const select = useCallback((i: number) => {
-    const n = wrap(i, items.length);
-    setIndex(n);
-    replaceHash(items[n].id);
-  }, []);
   const indexRef = useRef(index);
   indexRef.current = index;
   useArrowKeys(
@@ -46,6 +40,8 @@ export default function Items() {
   const root = useRef<HTMLDivElement>(null);
   useReveal(root, [index]);
   const main = useRef<HTMLElement>(null);
+
+  if (redirect) return <Navigate to={redirect} replace />;
 
   return (
     <div className="items-page" ref={root}>
@@ -112,22 +108,20 @@ export default function Items() {
           </div>
           <div className="i-grid">
             {items.map((x, i) => (
-              <button
+              <Link
                 key={x.id}
+                to={`/items/${slugOf(x.id)}`}
+                replace
                 className={`i-tile${visible[i] ? '' : ' is-hidden'}`}
-                type="button"
                 data-tilt="10"
                 data-reveal
                 style={css({ '--c': x.accent ?? '#3fe3d2', '--d': i % 6 })}
-                aria-current={i === index}
-                onClick={() => {
-                  select(i);
-                  main.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-                }}
+                aria-current={i === index ? 'page' : undefined}
+                onClick={() => main.current?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' })}
               >
                 {x.icon && <img src={x.icon} alt="" loading="lazy" width={84} height={84} />}
                 <span>{x.name}</span>
-              </button>
+              </Link>
             ))}
             {!visible.some(Boolean) && <p className="no-results">No items match your search.</p>}
           </div>
