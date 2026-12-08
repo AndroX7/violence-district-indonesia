@@ -129,7 +129,7 @@ function Footer() {
             <p className="footer__about">
               {site.tagline} {site.title} — a community for Violence District players in Indonesia.
             </p>
-            <DiscordButton href={site.discord} label="discord.gg/vdid" size="sm" />
+            <DiscordButton href={site.discord} label="Join our Discord" size="sm" />
           </div>
           <div>
             <h4>Explore</h4>

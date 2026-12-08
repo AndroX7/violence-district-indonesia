@@ -200,7 +200,7 @@ async function buildLanding() {
     tagline: lines[1] || '',
     intro: lines.slice(2, -1).join(' ') || '',
     cta: lines[lines.length - 1] || 'Join the Community',
-    discord: 'https://discord.gg/vdid',
+    discord: 'https://discord.com/invite/P97Dv3cDqG',
     logo: logo ? image(path.join(dir, logo), { max: 900, trim: false }) : null,
   };
 }
