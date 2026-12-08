@@ -24,8 +24,8 @@ const NAME_OVERRIDES = {
   nba_reborn: 'NBA Reborn',
   crb_phantom: 'CRB Phantom',
   our_first_tournament: 'VDID Tournament #1',
-  collabs_with_brotherhood_as_their_organizer: 'VDID × Brotherhood',
-  collabs_with_kwa_limited_as_their_organizer: 'VDID × KWA Limited',
+  collabs_with_brotherhood_as_their_organizer: 'Brotherhood × VDID',
+  collabs_with_kwa_limited_as_their_organizer: 'KWA Limited × VDID',
 };
 const TOURNAMENT_SUBTITLES = {
   our_first_tournament: 'Our first tournament',
