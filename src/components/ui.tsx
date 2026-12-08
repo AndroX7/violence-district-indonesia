@@ -12,7 +12,8 @@ import {
 } from 'react';
 import { Link, useLocation, type To } from 'react-router-dom';
 import { useTransitionNavigate } from '../hooks';
-import { prefersReducedMotion } from '../lib/site';
+import type { Social } from '../data/types';
+import { prefersReducedMotion, site } from '../lib/site';
 import { Icon } from './Icon';
 
 /* ---------- TransitionLink ---------- */
@@ -197,6 +198,40 @@ export function CountUp({ to, duration = 1400 }: { to: number; duration?: number
     };
   }, [to, duration]);
   return <span ref={ref}>{v}</span>;
+}
+
+/* ---------- Social links ---------- */
+/**
+ * TikTok / YouTube links from the site data.
+ * `variant="icons"`: round icon buttons; `variant="cards"`: icon + handle + note.
+ */
+export function SocialLinks({ variant = 'icons', filter, className = '' }: { variant?: 'icons' | 'cards'; filter?: (s: Social) => boolean; className?: string }) {
+  const list = filter ? site.socials.filter(filter) : site.socials;
+  return (
+    <div className={`socials socials--${variant} ${className}`}>
+      {list.map((s) => (
+        <a
+          key={s.url}
+          className={`social social--${s.platform}`}
+          href={s.url}
+          target="_blank"
+          rel="noopener me"
+          aria-label={`VDID on ${s.label} (${s.handle})`}
+          title={`${s.label} ${s.handle}`}
+        >
+          <Icon name={s.platform} />
+          {variant === 'cards' && (
+            <span>
+              <b>{s.handle}</b>
+              <small>
+                {s.label} · {s.note}
+              </small>
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  );
 }
 
 /* ---------- Discord button ---------- */

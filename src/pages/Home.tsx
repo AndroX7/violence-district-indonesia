@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { CountUp, DiscordButton, TransitionLink } from '../components/ui';
+import { CountUp, DiscordButton, SocialLinks, TransitionLink } from '../components/ui';
 import type { Killer } from '../data/types';
 import { useAmbientColors, useReveal, useTransitionNavigate } from '../hooks';
 import { slugOf } from '../seo/meta';
@@ -97,6 +97,8 @@ export default function Home() {
               <a className="discord-band__url" href={site.discord} target="_blank" rel="noopener">
                 {site.discord.replace(/^https?:\/\//, '')}
               </a>
+              <p className="discord-band__follow">Follow us for highlights, clips and tournament updates</p>
+              <SocialLinks variant="cards" />
             </div>
             <a className="discord-band__logo" href={site.discord} target="_blank" rel="noopener" aria-label="Open the VDID Discord">
               <Icon name="discord" />

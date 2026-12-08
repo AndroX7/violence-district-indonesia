@@ -7,7 +7,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { AmbientContext, useSeo } from '../hooks';
 import { finePointer, PAGES, prefersReducedMotion, site } from '../lib/site';
 import { createAmbient, type Ambient } from '../three/ambient';
-import { DiscordButton, LightboxProvider, TransitionLink } from './ui';
+import { DiscordButton, LightboxProvider, SocialLinks, TransitionLink } from './ui';
 
 export default function Layout() {
   const ambientCanvas = useRef<HTMLCanvasElement>(null);
@@ -110,6 +110,7 @@ export default function Layout() {
               </TransitionLink>
             ))}
             <DiscordButton href={site.discord} label={site.cta} size="lg" />
+            <SocialLinks className="menu__socials" />
           </div>
 
         <main id="main">
@@ -137,6 +138,7 @@ function Footer() {
               {site.tagline} {site.title} — a community for Violence District players in Indonesia.
             </p>
             <DiscordButton href={site.discord} label="Join our Discord" size="sm" />
+            <SocialLinks className="footer__socials" />
           </div>
           <div>
             <h4>Explore</h4>
@@ -156,6 +158,13 @@ function Footer() {
                   Discord server
                 </a>
               </li>
+              {site.socials.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener me">
+                    {s.label} {s.handle}
+                  </a>
+                </li>
+              ))}
               <li>
                 <TransitionLink to="/tournament">Tournament history</TransitionLink>
               </li>

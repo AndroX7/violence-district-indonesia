@@ -65,7 +65,7 @@ function head(route, { noindex = false } = {}) {
 }
 
 /* ---------- crawlable content snapshots ---------- */
-const nav = `<nav aria-label="Main"><a href="/">Home</a> · <a href="/tournament">Tournament</a> · <a href="/killers">Killers</a> · <a href="/items">Items</a> · <a href="${esc(data.site.discord)}">Discord</a></nav>`;
+const nav = `<nav aria-label="Main"><a href="/">Home</a> · <a href="/tournament">Tournament</a> · <a href="/killers">Killers</a> · <a href="/items">Items</a> · <a href="${esc(data.site.discord)}">Discord</a>${(data.site.socials || []).map((s) => ` · <a href="${esc(s.url)}">${esc(`${s.label} ${s.handle}`)}</a>`).join('')}</nav>`;
 const crumbs = (route) =>
   route.breadcrumb.length
     ? `<nav aria-label="Breadcrumb"><a href="/">Home</a>${route.breadcrumb.map((b) => ` › <a href="${b.path}">${esc(b.name)}</a>`).join('')}</nav>`

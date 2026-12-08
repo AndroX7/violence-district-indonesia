@@ -126,7 +126,7 @@ export function jsonLd(data, route, siteUrl) {
     alternateName: 'Violence District Indonesia',
     url: `${siteUrl}/`,
     logo: abs('/icon-512.png'),
-    sameAs: [data.site.discord],
+    sameAs: [data.site.discord, ...(data.site.socials || []).map((s) => s.url)],
   };
   const website = {
     '@type': 'WebSite',

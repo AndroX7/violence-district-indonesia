@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Icon } from '../components/Icon';
-import { DiscordButton, Tabs, useLightbox } from '../components/ui';
+import { DiscordButton, SocialLinks, Tabs, useLightbox } from '../components/ui';
 import type { Team, TournamentEvent, Winner } from '../data/types';
 import { replaceHash, useAmbientColors, useReveal } from '../hooks';
 import { site, sizes, tournament } from '../lib/site';
@@ -60,6 +60,9 @@ export default function Tournament() {
                 View history
               </a>
               <DiscordButton href={site.discord} label="Get updates" size="lg" />
+            </div>
+            <div data-reveal style={css({ '--d': 5 })}>
+              <SocialLinks filter={(s) => /tournament/i.test(s.handle) || s.platform === 'youtube'} />
             </div>
           </div>
           <Emblem />
@@ -335,6 +338,7 @@ function Tba({ event }: { event: TournamentEvent }) {
         Brackets, teams and results will appear here once they are announced.
       </p>
       <DiscordButton href={site.discord} label="Get notified on Discord" size="lg" />
+      <SocialLinks variant="cards" filter={(s) => /tournament/i.test(s.handle) || s.platform === 'youtube'} />
     </div>
   );
 }

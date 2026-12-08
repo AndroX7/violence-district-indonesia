@@ -201,6 +201,11 @@ async function buildLanding() {
     intro: lines.slice(2, -1).join(' ') || '',
     cta: lines[lines.length - 1] || 'Join the Community',
     discord: 'https://discord.com/invite/P97Dv3cDqG',
+    socials: [
+      { platform: 'tiktok', label: 'TikTok', handle: '@vdid.official', note: 'Community', url: 'https://www.tiktok.com/@vdid.official' },
+      { platform: 'tiktok', label: 'TikTok', handle: '@vdid.tournament', note: 'Tournaments', url: 'https://www.tiktok.com/@vdid.tournament' },
+      { platform: 'youtube', label: 'YouTube', handle: '@vdidofficial', note: 'Videos', url: 'https://www.youtube.com/@vdidofficial' },
+    ],
     logo: logo ? image(path.join(dir, logo), { max: 900, trim: false }) : null,
   };
 }

@@ -1,11 +1,21 @@
 /** Shape of the data produced by scripts/build-assets.mjs. */
 
+export interface Social {
+  platform: 'tiktok' | 'youtube';
+  label: string;
+  handle: string;
+  /** Short purpose shown next to the handle, e.g. "Tournaments". */
+  note: string;
+  url: string;
+}
+
 export interface Site {
   title: string;
   tagline: string;
   intro: string;
   cta: string;
   discord: string;
+  socials: Social[];
   logo: string | null;
 }
 

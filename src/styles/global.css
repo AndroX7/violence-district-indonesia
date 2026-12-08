@@ -811,11 +811,12 @@ body.is-leaving .curtain {
   display: grid;
   gap: 8px;
 }
-.footer a {
+/* plain text links only — buttons and social icons keep their own colours */
+.footer a:not(.btn):not(.social):not(.brand) {
   color: var(--muted);
   transition: color 0.3s;
 }
-.footer a:hover {
+.footer a:not(.btn):not(.social):not(.brand):hover {
   color: var(--accent);
 }
 .footer__about {
@@ -2897,4 +2898,101 @@ body.is-ready .hero__title .line > span {
 .seo-page img {
   max-width: 320px;
   height: auto;
+}
+
+/* ---------- social links ---------- */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social {
+  --brand: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.3s,
+    background 0.3s;
+}
+.social--tiktok {
+  --brand: #25f4ee;
+}
+.social--youtube {
+  --brand: #ff0033;
+}
+.social svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: color 0.3s;
+}
+.social:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: 0 10px 30px -12px var(--brand);
+}
+.social:hover svg {
+  color: var(--brand);
+}
+.socials--icons .social {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border-radius: 50%;
+}
+.socials--cards .social {
+  padding: 10px 16px 10px 14px;
+  border-radius: 14px;
+  text-align: left;
+}
+.socials--cards .social span {
+  display: grid;
+  line-height: 1.2;
+}
+.socials--cards .social b {
+  font-size: 0.92rem;
+}
+.socials--cards .social small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.footer__socials {
+  margin-top: 14px;
+}
+.menu .menu__socials {
+  margin-top: 18px;
+  opacity: 0;
+  transition: opacity 0.5s 0.45s;
+}
+body.menu-open .menu .menu__socials {
+  opacity: 1;
+}
+.discord-band__follow {
+  margin: 26px 0 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.tba .socials,
+.discord-band .socials {
+  justify-content: inherit;
+}
+@media (max-width: 860px) {
+  .discord-band .socials,
+  .tba .socials {
+    justify-content: center;
+  }
+}
+@media (max-width: 900px) {
+  .page-hero__text .socials {
+    justify-content: center;
+  }
 }
