@@ -1,0 +1,1 @@
+Damaging a survivor inflicts a 10% repair penalty for 30/45/60 seconds. The first time they complete a good skill check within this timeframe, a unique sound will play, and their aura will be revealed for 6 seconds.

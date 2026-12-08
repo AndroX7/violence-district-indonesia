@@ -1,0 +1,1 @@
+A simple bandage that lets you recover two health states, taking 24 seconds for a full heal.

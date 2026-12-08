@@ -1,0 +1,5 @@
+Shining this flashlight on the killer's face will cause blindness and force them to drop any survivor they are holding.
+
+Duration: 20 seconds.
+
+Time to completely blind the killer: 2~4 (depends on range)

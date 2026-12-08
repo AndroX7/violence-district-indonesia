@@ -1,0 +1,22 @@
+Upon activation, it grants The Killer the Frenzy Buff for 13 seconds.
+During this mode, he gets various abilities:
+
+-Grants the ability to vault pallets and vaults
+-Increases his movement speed to 150%.
+-Increases his terror radius to 120 studs.
+-Grants the ability to track Survivors in his terror radius with Killer Instinct.
+
+Upon chaining a hit,
+
+-The frenzy power gauge is instantly refilled.
+-Increases his speed to 160/170% for every feral stash.
+-Gain 1 Token (up to 4). These save between chains. Vaulting a dropped pallet with 3 or more Tokens, destroys the pallet and spends 3 Tokens. They are displayed on your Frenzy ability.
+Upon chaining the fourth hit, the player is downed rather than injured, regardless of the survivor's health state.
+
+Cannot chain it twice on the same Survivor, and getting stunned or whiffing the attack will result in losing the frenzy along with the chains.
+
+Special State: Fatigue.
+
+If the Killer gets stunned, chains the 4th consecutive hit, chains the hit on the same survivor, or runs out of frenzy, he will enter fatigue for 2.5s.
+
+-Decreases his movement speed to 10 studs/s.

@@ -1,0 +1,4 @@
+Tips & Tricks
+If a killer doesn't fall for the clones, you can try to trick them by using the ability then acting like a clone to make them unsure of which player is the clone.
+If you run against a non-completed generator or the lever of a powered, unopen exit gate and use this ability, the clone will imitate doing the task for 30 seconds or until attacked by the killer, this can be used to stall the killer.
+This ability works best when a killer doesn't know you have it, try to avoid using it for as long as possible so when you do use it, there's a higher likelihood of the killer falling for it.

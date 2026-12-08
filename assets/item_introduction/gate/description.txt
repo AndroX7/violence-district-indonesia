@@ -1,0 +1,3 @@
+Never been a fan of much walking,
+Allows you to spawn a teleport point that lasts for 7 seconds to a random place on the map . Creating the teleport takes 3 seconds,you cannot run during this windup.After use goes on a 60 second cooldown, if interrupted goes on a 5 second cooldown instead
+"Crimson horns,With gem cut eyes,An apple fell,From a serpent lies

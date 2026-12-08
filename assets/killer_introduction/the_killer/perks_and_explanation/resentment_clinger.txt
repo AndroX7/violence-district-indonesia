@@ -1,0 +1,2 @@
+You always remember the ones that did you wrong, getting stunned gives you +1 Token, while successfully trapping Survivors in Spikes give you 2 Tokens up to a max of 3 Tokens. Each Token Grants you a 30/40/50% lunge increase to your Basic Attacks. Using a Basic Attack removes a Token.
+"How's he even surviving gun shots?"

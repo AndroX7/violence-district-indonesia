@@ -1,0 +1,2 @@
+The Cure equips a bottle. Press and hold the ability button to charge and throw a flask that flies through the air.
+When the flask lands, it creates a cloud of Pestilence that slows down survivors up to 35% and applies Pestilence on survivors who are hit with it, as seen in the HUD. This ability has a cooldown of 15 seconds. Each survivor infected with Pestilence will give the cure a 5% break and vault speed boost. Pestilence is automatically removed after 90 seconds.

@@ -1,0 +1,6 @@
+The Veil switches from her dagger to the spears lodged in her body
+Press and hold the attack button to wind up and charge a spear that slows survivors on headshots by 30% for 1 second, reaching maximum power after one second.
+
+The spears recharge every 15 seconds, up to 2 spears max
+
+The Veil is unable to interact with props such as pallets, vaults, or generators in this mode. The Veil also cannot carry survivors without switching to her dagger.

@@ -1,0 +1,1 @@
+Perform a sequence of hand signs, conjuring a thick cloud of smoke. From the smoke emerges a clone that runs forward in the direction you were facing to either disorient or fool the killer. This item goes on cooldown for 60 seconds after being used, or 5 seconds if interrupted.

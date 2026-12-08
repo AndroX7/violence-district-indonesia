@@ -1,0 +1,4 @@
+Every 2 health states Survivors lose, 2 Generators with the most progress start regressing at 125/150/175% of the normal speed for 16 seconds.
+Additionally, if a Survivor works on the generator affected by this they suffer an 8% Repair Speed slowdown. This perk has a cooldown of 45 seconds.
+
+"The veil doesn’t only hide you, it slows the world around you."

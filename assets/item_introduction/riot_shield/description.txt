@@ -1,0 +1,1 @@
+There's no stopping until you hit a target. Start from walking speed and ramp up to 18 studs per second over the course of 4 seconds. This charge can last up to 35 seconds or until you hit a wall or the killer. If you were charging for at least 3 seconds, the killer will be stunned. This item has a 50 second cooldown. '

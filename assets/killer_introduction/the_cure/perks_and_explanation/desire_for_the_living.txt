@@ -1,0 +1,1 @@
+Whenever a survivor sees your aura, you see theirs. Additionally, every time you gain a speed boost or break a pallet, reveal your aura to the survivor nearest to you for 4 seconds. This effect has a cooldown of 40/30/20 seconds."

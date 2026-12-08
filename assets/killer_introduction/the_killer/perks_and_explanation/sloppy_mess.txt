@@ -1,0 +1,2 @@
+You leave bloody messes whenever you go. When hitting a survivor with a basic attack, the survivor will bleed 2x more, making tracking them easier and slowing the speed for them be healed by 15/20/25%. Affected survivors now lose 10% of their healing progress every second nobody is healing them, including their recovery progress while downed.
+"Who cares about inexperience if you leave a lasting impression."

@@ -1,0 +1,1 @@
+Allows the hidden to launch themselves in the direction they are looking, jumping over obstacles and everything in their way. Can jump over pallets/vaults and has low-end lag on landing.

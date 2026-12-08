@@ -1,0 +1,1 @@
+The Hidden does a windup which Changes his knife stance and lunge forward, marking any survivor hit for 10 seconds to initiate the hunt. This has a very small hitbox and can be hard to land, but it travels very far.

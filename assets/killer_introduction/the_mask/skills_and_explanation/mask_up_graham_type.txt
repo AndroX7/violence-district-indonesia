@@ -1,0 +1,2 @@
+Faster Vaults:
+Faster vault animation (0.750 seconds)

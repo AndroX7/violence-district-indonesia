@@ -1,0 +1,2 @@
+Spawns 4 Cursed Chains. Trapping a Survivor on a Cursed Chain grants 2 Tokens, up to 5. Kicking a Generator consumes 1 Token to deal an additional 4/7/10% damage.
+"Classic fix to technology in the 90s."

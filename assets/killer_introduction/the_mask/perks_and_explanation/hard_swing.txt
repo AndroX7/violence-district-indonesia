@@ -1,0 +1,2 @@
+Your blows are calculated and efficient. Applies the Winded status effect to the survivors after getting hit by a basic attack for 20/25/30 seconds. Additionally, recover from successful Basic Attacks 0.4 seconds
+"Yes I like hurting people."

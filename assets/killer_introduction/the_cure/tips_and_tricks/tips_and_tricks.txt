@@ -1,0 +1,18 @@
+As Killer:
+
+For The Cure, play him as a snowball control killer. Focus on spreading Pestilence, gaining spikes, using injection charges, and letting SCP-049-2 minions create an unsafe map.
+Use Elucidation wisely: Throw the flask at pallets, windows, or the survivor’s next path rather than at their feet. The cloud slows survivors by 35%, applies Pestilence, and increases your break/vault speed by 5% per infected survivor.
+Break pallets strategically: The Cure can freely break pallets due to Elucidation and Sustenance. If a survivor drops a pallet while infected or near your Terror Radius, breaking it maintains pressure and prevents them from resetting.
+Utilize injection charges: Inject downed survivors at crucial moments and inject corpses when possible. SCP-049-2 minions apply Pestilence and damage, making the match tougher for survivors.
+Be aware of spike stages: Before the first spike, the injection reduces movement speed; after the first spike, it reduces repair speed. Two spikes turn the survivor into SCP-049-2.
+Avoid overcommitting: If you fail to get early spikes, you miss out on pressure and conversions. If a survivor is wasting time, bottle the tile and force the pallet, then shift to easier targets.
+As Survivor:
+
+As a Survivor against The Cure, your main goal is to prevent his snowball effect.
+Avoid Pestilence Clouds: When he throws his Elucidation flask, treat the affected area as unsafe and rotate to the next loop early to avoid getting caught.
+Kill Infected Targets: The Infected can be killed by most stuns except the Parrying Dagger. However, make sure to use your resources wisely as most of these have a downside to usage. (This includes pallet drops, Twist of Fate, etc).
+Don’t Feed Infected Targets: Infected Survivors grant The Cure speed boosts, so spread out and avoid running through clouds or rescuing near infected areas.
+Monitor Spike Stages: Protect Survivors who have been spiked twice, as they risk becoming SCP-049-2. Body block for them when necessary. Use Pallets Wisely: Only use pallets against minions when they're blocking saves or objectives. Save resources for later.
+Heal Strategically: Rescuing teammates is important, but move away from spike areas before healing to avoid being bottled again.
+Pre-Drop Pallets When Slowed: If you're affected by Pestilence, don't greed pallets. Rotate or break line of sight instead.
+Split Objectives: Grouping up makes you vulnerable. Split pressure to force The Cure to choose between chasing or managing objectives.

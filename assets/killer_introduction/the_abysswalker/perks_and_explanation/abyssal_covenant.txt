@@ -1,0 +1,2 @@
+Spawns 4 Cursed Chains. Chaining a survivor on a cursed chain will cause the highest progressed generator to explode, instantly losing 5/6/7%, as well as an additional 5/6/7% per survivor repairing it at the time. This notifies the killer and starts regression.
+"By "Them", by the Dark."

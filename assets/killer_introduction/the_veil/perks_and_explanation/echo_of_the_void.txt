@@ -1,0 +1,2 @@
+Whenever a Survivor within 150 studs looks at you for 1.5/1.2/0.9 seconds, play a sound cue, reveal their aura to you for 4 seconds, and make their view Monochrome. This effect cannot trigger on a Survivor for 30 seconds after downing them or on a spiked survivor. This perk has a cooldown of 40 seconds.
+"He who is not bold enough to be stared at from across the abyss is not bold enough to stare into it himself."

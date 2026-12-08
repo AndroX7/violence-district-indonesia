@@ -1,0 +1,24 @@
+Gain access to your syringe, allowing you to inject downed survivors or corpses.
+-Living survivors can only be injected once per spike stage.
+
+-Corpses spawn around the map. The first time you spike a survivor, you gain 1 charge to transform a corpse into an instance of SCP-049-2. After gaining your first charge, it will require 2 spikes to gain a charge instead.
+
+
+Special Entities: SCP-049-002.
+
+The Cure also begins the round with SCP-049-02s already spawned, depending on the number of survivors.
+
+1 to 3 survivors: 0
+4 survivors: 1
+5 survivors: 2
+SCP-049-2 moves at 9 studs per second, increasing up to 13 whilst chasing a Pestilent survivor. The beings roam around and target survivors, prioritizing the survivor being chased by The Cure if they are within 100 studs. Their attacks apply Pestilence or deal damage if the target is already infected. SCP-049-2 can be killed by certain stuns, and their auras are always revealed to The Cure. Killing an SCP-049-2 gives the survivor pestilence and notifies The Cure. There can only be up to 4 instances of SCP-049-2. Survivors turned into SCP-049-02 can surpass this limit.
+
+
+Use your syringe to inject downed survivors
+
+Before their first spike, the injection applies a 4% movement speed slowdown.
+After one spike, the injection applies a 6% repair speed slowdown.
+
+Special Effect: Mini Mori
+
+After two injection charges, The Cure is granted the ability to transform them into an SCP-049-02, killing them without needing to spike the survivor.

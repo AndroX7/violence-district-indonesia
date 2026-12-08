@@ -1,0 +1,2 @@
+Iron teeth for running legs, set a steel trap on the ground in front of you. Setting a trap takes 2.5 seconds and its armed the moment it touches the floor. The butcher holds up to 2 traps, each one coming back after 45 seconds. Survivors can disarm a set trap in 5 seconds.
+A Survivor who steps in a trap is injured, stuck in place and revealed to you. Struggling free on your own takes 20 seconds of continuous special skill checks. Every great reduces the timer by 1 second, and missing cancels the attempt and reveals them again. A teammate can free them in 7 seconds.

@@ -1,0 +1,2 @@
+Survivors still feel helpless even after completing an objective. Each time Survivors complete repairing a Generator they will suffer from the Winded status effect for 20/30/40 seconds.
+"I spoke to the the devil in Miami, he said everything will be fine."

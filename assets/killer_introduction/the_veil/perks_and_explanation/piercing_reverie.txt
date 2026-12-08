@@ -1,0 +1,2 @@
+Each time a Survivor is hooked for the first time, block the Generator with the highest progress for 18 seconds, reveal it with a white aura, and increase the speed of any regression by 50% for 60/70/80 seconds.
+"Your strikes distort time. Progress itself falters under your gaze."

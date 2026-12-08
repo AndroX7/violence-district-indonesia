@@ -1,0 +1,1 @@
+Start the match with 1 token, to a max of 5. Every 55/50/45 seconds, if an injured survivor exists, consume a token to see the furthest injured survivor for 5 seconds. Gain tokens by damaging or chaining survivors. Aditionally, walking over a blood pool shows you the survivor that left it for 2 seconds every 15 seconds

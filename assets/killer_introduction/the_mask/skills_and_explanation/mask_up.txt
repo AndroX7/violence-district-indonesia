@@ -1,0 +1,2 @@
+Grants The Masked the ability to swap to a random mask every 30 seconds for a full minute upon activation. Every mask is characterized by a unique skill that displays when switching masks, and some even alter the playstyle.
+The Masked will suffer a 48% slowdown effect for 4 seconds while swapping masks, unable to interact with survivors or props. You can't get same mask twice in a row.

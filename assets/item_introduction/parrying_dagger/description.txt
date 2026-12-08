@@ -1,0 +1,1 @@
+Flick your dagger into a guarding stance that protects you. After use, gain the ability to parry the killer’s attack for 0.8 seconds. Parrying the killer will stun them for 2.5 seconds. This item goes on a 60 second cooldown for now after you get damaged by the killer, otherwise goes on a 60 second cooldown.

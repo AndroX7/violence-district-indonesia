@@ -1,0 +1,12 @@
+Pursuit
+Cooldown: 60 seconds
+The Slasher unleashes his fury, giving him enhanced destruction capabilities and speed buffs.
+
+Effects
+
+125% Walkspeed
+Extra 4% speed for the first 3 seconds
+Touching dropped pallets instantly destroys them and applies a 50% Hindrance debuff for a short duration (except during windup)
+Touching dropped pallets in the first second after the windup halves the Hindrance strength and duration
+Slasher's screen gains a red tint.
+Getting stunned by a pallet immediately breaks it and stuns Slasher for 3 seconds

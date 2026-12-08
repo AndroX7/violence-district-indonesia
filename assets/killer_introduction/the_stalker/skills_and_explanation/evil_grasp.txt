@@ -1,0 +1,16 @@
+The stalker raises his arm, lunging forward to grab a survivor. On contact, he slams them into the ground, applying Anti-Heal for 40 seconds.
+After landing evil's grasp, The Stalker's mode changes to hunt mode for 70 seconds
+
+During Hunt mode:
+
+- The Stalker loses the undetectable status
+
+- Gains a movement speed boost to 20.4 studs/sec
+
+- Gains a speed boost to actions like vaulting and destroying obstacles
+
+- Increases the Hunter mode duration by 20 seconds if a survivor is spiked during Hunter mode
+
+- Each chained survivor while in Hunter mode saves +20% when you return to Stalker mode
+
+After 70 seconds, the Stalker returns to the stalker mode.

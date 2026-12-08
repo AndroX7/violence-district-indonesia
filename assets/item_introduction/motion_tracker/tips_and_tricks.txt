@@ -1,0 +1,4 @@
+Tips and Tricks
+An useful item for your teammate and solo. You can use it while doing generators and it will help alert yourself and your teammates if the killer is near.
+Once you have located the killer, stop using it immediately as you will only giving the killer a hint to find you easier.
+A hard counter for a variety of the killers as it can bypass any stealth modifier. It can detect The Slasher during the use of "Lake Mist", The Stalker's "Stalker Mode", and The Hidden's invisibility passive when not moving.

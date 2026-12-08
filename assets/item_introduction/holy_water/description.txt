@@ -1,0 +1,1 @@
+Never been a fan of vampires and mythical creatures alike. Throw to create a 16 stud radius fiery circle that slows the killer by 5% every 0.5 seconds, up to 15% when entering, lasting for 10 seconds. The killer recovers 5% of their speed every second after leaving. You are slowed half as much if you stand in it yourself. 60 second cooldown.

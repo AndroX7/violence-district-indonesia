@@ -1,0 +1,10 @@
+The Stalker's progression reflects his twisted obsession, growing more dangerous and insidious as he observes his prey.
+Press and hold the Power button to stalk all visible Survivors, Stalked Survivors are highlighted.
+
+- Stalking Survivors fills the Evil's Grasp's Gauge
+
+- The closer to a Survivor, the quicker it fills
+
+- After filling the gauge Evil's Grasp becomes available (one use per power)
+
+- Chaining a survivor in Stalker mode fills 40% of the Stalk meter

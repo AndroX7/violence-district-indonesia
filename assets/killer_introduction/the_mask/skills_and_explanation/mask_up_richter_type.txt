@@ -1,0 +1,2 @@
+Complete Stealth:
+Grants "Undetectable" effect. Generators aura changes depending on their progress. Grants 8.6% speed boost when no survivor is around 80 studs. Survivors within 40 studs get their aura revealed for 4 seconds.

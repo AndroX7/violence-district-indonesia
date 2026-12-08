@@ -1,0 +1,2 @@
+At the start of the round, your killer's intent radius is nonexistent for 30/45/60 seconds. Additionally, whenever you spike a survivor, gain the undetectable status effect for 20 seconds.
+"Soon I will be consumed."

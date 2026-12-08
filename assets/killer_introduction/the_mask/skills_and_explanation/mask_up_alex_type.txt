@@ -1,0 +1,2 @@
+Chainsaw Time:
+Drop your bat for a chainsaw, which requires a small windup. Charge forward with 175% speed (30 studs per second) speed for 3 seconds, instantly downing anyone hit. Rushing into pallet will break it in 1.5 seconds.

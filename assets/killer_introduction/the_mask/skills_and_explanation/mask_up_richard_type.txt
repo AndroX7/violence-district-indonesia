@@ -1,0 +1,1 @@
+Default mask. Grants no abilities.

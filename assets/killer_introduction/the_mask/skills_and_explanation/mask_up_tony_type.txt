@@ -1,0 +1,2 @@
+Lethal Punches:
+Drop the bat for your bare fists, shortening your lunge (27 studs for 0.2 seconds) in return for a punch attack that instantly puts survivors into the downed state.

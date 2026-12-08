@@ -1,0 +1,10 @@
+For Killer:
+
+The Hidden's leap can be used to circumvent walls, crates, pallets, some vaults, and entire loops.
+You can use the Mark ability if you see a survivor opening the exit gate and injure them. You can use it to close the distance between you and a survivor.
+Since Mark has a very small hitbox, you need to be very precise on when to hit, etc
+For Survivors:
+
+Since he got a lot of nerfs, players can counter him much more easily than in previous versions.
+Understand: The Hidden suffers from endlag if it misses the mark or collides with a wall. Take this to your advantage by juking him when he uses it. You can tell if he is activating it, as a brief windup can be seen.
+Now his intent radius does not shrink when standing still, so this makes it hard for him to mindgame you at a loop.

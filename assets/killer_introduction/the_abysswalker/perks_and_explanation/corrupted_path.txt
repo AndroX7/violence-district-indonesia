@@ -1,0 +1,2 @@
+Hitting a survivor will make them release a corrupted trail that slows down anyone that touches it by 7% for 20/25/30 seconds.
+"For I have availed you nothing."

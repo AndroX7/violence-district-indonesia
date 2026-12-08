@@ -1,0 +1,11 @@
+Cooldown: 30 seconds
+Embracing the power of the lake, The Slasher fades into the mist, granting him immense speed and near complete transparency as long as a survivor doesn't catch him in the act.
+
+Effects
+
+80% translucence
+Large Haste (70,5%) for the duration of 13 seconds
+Complete Stealth, lingering for 4 seconds even after decloaking
+Global audio cue on activation
+Major Hindrance upon decloaking; End lag of 1.9s
+Disables vaulting, destruction, and attacking when active

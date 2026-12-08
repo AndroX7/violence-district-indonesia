@@ -1,0 +1,2 @@
+Increased Lunge extension:
+Switch the bat with a knife, which grants you faster and longer lunge (36 studs for 0.6 seconds)

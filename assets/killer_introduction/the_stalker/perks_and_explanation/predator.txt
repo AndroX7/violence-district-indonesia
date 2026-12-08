@@ -1,0 +1,2 @@
+Stalking and hunting is familiar enough to know everything from your victims. When a survivor escapes a chase, see their aura for 4 seconds. When you read a Survivor's aura, gain a 5% Speed Boost for the duration. This perks only work while in chase and has a cooldown of 40/35/30 seconds.
+"intense breathing."

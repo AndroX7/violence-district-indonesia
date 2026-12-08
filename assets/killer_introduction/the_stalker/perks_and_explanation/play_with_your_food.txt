@@ -1,0 +1,2 @@
+Each time you chase a survivor and let them escape, Play with your Food gains +1 Token, up to a maximum of 3 Tokens. Grants a stack-able 1/2/3% speed boost per Token, up to a maximum of 3/6/9% speed boost. There is a 10 seconds cooldown between getting Tokens. Performing Basic Attacks, or Special Attacks that can damage Survivors, consumes-1 Token.
+"For the love of the game."

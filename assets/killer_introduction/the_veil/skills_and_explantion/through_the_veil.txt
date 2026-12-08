@@ -1,0 +1,2 @@
+After charging a spear for up to two seconds, the Veil transfers it to the other world, allowing it to ignore collisions and pass through walls. This also makes the spear lighter, increasing its power and throwing distance
+After throwing a veiled spear, this ability goes on cooldown for 30 seconds.

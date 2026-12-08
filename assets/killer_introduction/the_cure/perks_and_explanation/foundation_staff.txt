@@ -1,0 +1,1 @@
+When a survivor unspikes another survivor or themselves, they gain a 10/20/30% reduction to healing speed for 60 seconds. The unspiked survivor suffers a 15% repair speed penalty until they are healed.
