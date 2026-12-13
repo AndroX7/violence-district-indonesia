@@ -394,7 +394,7 @@ async function buildChecker() {
   });
   return {
     version: 'v0.5.0-rc.1',
-    download: 'https://drive.google.com/file/d/10XaVvqu3I9__7X_DE9wNYDE7n9S5S8By/view?usp=drive_link',
+    download: 'https://drive.google.com/file/d/1pSSheDLXGobUO6jyDKjiPVr-b_x-xS0x/view?usp=drive_link',
     contact: { username: 'chenca98', url: 'https://discord.com/users/1190184167485476874' },
     shots: pngs.map((f) => {
       const id = stem(f).toLowerCase();
