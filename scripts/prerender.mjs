@@ -65,7 +65,7 @@ function head(route, { noindex = false } = {}) {
 }
 
 /* ---------- crawlable content snapshots ---------- */
-const nav = `<nav aria-label="Main"><a href="/">Home</a> · <a href="/tournament">Tournament</a> · <a href="/killers">Killers</a> · <a href="/items">Items</a> · <a href="${esc(data.site.discord)}">Discord</a>${(data.site.socials || []).map((s) => ` · <a href="${esc(s.url)}">${esc(`${s.label} ${s.handle}`)}</a>`).join('')}</nav>`;
+const nav = `<nav aria-label="Main"><a href="/">Home</a> · <a href="/tournament">Tournament</a> · <a href="/killers">Killers</a> · <a href="/items">Items</a> · <a href="/script-checker">Script Checker</a> · <a href="${esc(data.site.discord)}">Discord</a>${(data.site.socials || []).map((s) => ` · <a href="${esc(s.url)}">${esc(`${s.label} ${s.handle}`)}</a>`).join('')}</nav>`;
 const crumbs = (route) =>
   route.breadcrumb.length
     ? `<nav aria-label="Breadcrumb"><a href="/">Home</a>${route.breadcrumb.map((b) => ` › <a href="${b.path}">${esc(b.name)}</a>`).join('')}</nav>`
@@ -141,6 +141,14 @@ function content(route) {
       ${it.quote ? `<blockquote>${esc(it.quote)}</blockquote>` : ''}
       ${it.tips.length ? `<h2>Tips &amp; tricks</h2>${tips(it.tips)}` : ''}
       <h2>Other items</h2>${itemLinks()}`;
+  }
+  if (p === '/script-checker') {
+    const c = data.checker;
+    return `<h1>VDID Script Checker — anti-cheat pre-match check</h1>
+      <p>Prove your PC is clean before the match. The checker looks at programs running next to Roblox, executor folders, loaders and saved scripts, Roblox files and logs, loaded drivers, overlays and memory access. It never uploads your report, never reads passwords, cookies, chats or browser history, and never deletes or changes anything.</p>
+      <p><a href="${esc(c.download)}">Download VDID Script Checker ${esc(c.version)}</a></p>
+      <p>Contact: <a href="${esc(c.contact.url)}">${esc(c.contact.username)} on Discord</a></p>
+      ${c.shots.map((s) => `<figure><img src="${s.image}" alt="${esc(`VDID Script Checker — ${s.title}`)}" loading="lazy" width="640" /><figcaption>${esc(s.step)}: ${esc(s.caption)}</figcaption></figure>`).join('')}`;
   }
   return '';
 }

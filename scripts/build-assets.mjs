@@ -79,7 +79,8 @@ let placeholderHash = null;
  * `trim` removes transparent borders so subjects fill their frame.
  */
 function image(src, { max = 1200, trim = true, quality = 82 } = {}) {
-  const rel = path.relative(ASSETS, src).replace(/\.[^.]+$/, '.webp');
+  // Spaces in source names ("result 1.png") become underscores so URLs stay clean.
+  const rel = path.relative(ASSETS, src).replace(/\.[^.]+$/, '.webp').replace(/\s+/g, '_');
   const out = path.join(MEDIA, rel);
   imageJobs.push({ src, out, max, trim, quality });
   return '/media/' + rel.split(path.sep).join('/');
@@ -374,6 +375,35 @@ async function buildItems() {
   return items;
 }
 
+/* Script checker screenshots, in walkthrough order. Unknown files are appended after these. */
+const CHECKER_SHOTS = {
+  front: { step: 'Ready', title: 'Prove your PC is clean', caption: 'Pick a scan mode, type your name and the scan code from the admin, then press Start scan.' },
+  'checking progress': { step: 'Scanning', title: 'Watching Roblox activity', caption: 'Live console, scan stages and event counters while you keep playing normally.' },
+  'result 1': { step: 'Result', title: 'Everything checked', caption: 'Ten checks with PASS / REVIEW status and a report ID to read out to the admin.' },
+  detected: { step: 'Needs review', title: 'Executor detected', caption: 'Found executors, their loader trail and every piece of evidence — reviewed with the admin, never an automatic ban.' },
+};
+
+async function buildChecker() {
+  const dir = path.join(ASSETS, 'script_checker');
+  const order = Object.keys(CHECKER_SHOTS);
+  const pngs = (await files(dir)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
+  pngs.sort((a, b) => {
+    const ia = order.indexOf(stem(a).toLowerCase());
+    const ib = order.indexOf(stem(b).toLowerCase());
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || natural(a, b);
+  });
+  return {
+    version: 'v0.5.0-rc.1',
+    download: 'https://drive.google.com/file/d/10XaVvqu3I9__7X_DE9wNYDE7n9S5S8By/view?usp=drive_link',
+    contact: { username: 'chenca98', url: 'https://discord.com/users/1190184167485476874' },
+    shots: pngs.map((f) => {
+      const id = stem(f).toLowerCase();
+      const info = CHECKER_SHOTS[id] ?? { step: prettify(id), title: prettify(id), caption: '' };
+      return { id: id.replace(/\s+/g, '_'), ...info, image: image(path.join(dir, f), { max: 2000, trim: false, quality: 86 }) };
+    }),
+  };
+}
+
 /* ---------- icons + share image ---------- */
 async function buildIcons() {
   const dir = path.join(ASSETS, 'landing_page');
@@ -438,6 +468,7 @@ async function main() {
     tournament: await buildTournament(),
     killers: await buildKillers(),
     items: await buildItems(),
+    checker: await buildChecker(),
   };
 
   const meta = await runImageJobs();

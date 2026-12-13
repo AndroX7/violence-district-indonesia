@@ -96,11 +96,28 @@ export interface Item {
   tips: TipSection[];
 }
 
+export interface CheckerShot {
+  id: string;
+  /** Walkthrough stage label, e.g. "Scanning". */
+  step: string;
+  title: string;
+  caption: string;
+  image: string;
+}
+
+export interface Checker {
+  version: string;
+  download: string;
+  contact: { username: string; url: string };
+  shots: CheckerShot[];
+}
+
 export interface SiteData {
   site: Site;
   tournament: { logo: string | null; history: TournamentEvent[] };
   killers: Killer[];
   items: Item[];
+  checker: Checker;
   /** Intrinsic [width, height] of every generated image, keyed by public path. */
   sizes: Record<string, [number, number]>;
 }

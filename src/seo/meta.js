@@ -106,6 +106,17 @@ export function routes(data) {
       priority: 0.6,
     });
   }
+
+  out.push({
+    path: '/script-checker',
+    title: 'VDID Script Checker — Anti-Cheat Pre-Match Check | VDID',
+    description: clip(
+      `Download the VDID Script Checker (${data.checker.version}): an anti-cheat pre-match check for Violence District tournaments. Scans for executors, loaders, overlays and memory access — your report never leaves your PC.`,
+    ),
+    image: data.checker.shots[0]?.image || '/og-image.jpg',
+    breadcrumb: [{ name: 'Script Checker', path: '/script-checker' }],
+    priority: 0.8,
+  });
   return out;
 }
 

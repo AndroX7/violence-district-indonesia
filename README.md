@@ -8,6 +8,7 @@ Website komunitas VDID — **React 19 + TypeScript + Vite + three.js (WebGL)**.
 | `/tournament` | `assets/vdid_tournament` | Emblem turnamen 3D, podium juara + MVP Killer, **Team Spotlight**: carousel 3D berputar untuk foto member tiap tim |
 | `/killers` | `assets/killer_introduction` | Stage 3D dengan efek burn/dissolve, roster, dossier: Lore · Power (+ Mask Roulette) · Perks (toggle Tier I/II/III) · Tips |
 | `/items` | `assets/item_introduction` | Item sebagai relic 3D yang bisa diputar, pencarian, cooldown, tips |
+| `/script-checker` | `assets/script_checker` | VDID Script Checker: scan core 3D (progress scan + laser), galeri screenshot 3D melengkung (drag / klik untuk zoom), mode scan, cara pakai, link download & kontak developer |
 
 Setiap killer dan item punya URL sendiri: `/killers/the-veil`, `/items/flashlight` (link lama `#the_veil` otomatis dialihkan).
 
