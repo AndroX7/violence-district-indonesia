@@ -211,7 +211,7 @@ export default function ScriptChecker() {
               <h2 className="h-display h-lg">
                 Ready for <span className="grad-text">match day?</span>
               </h2>
-              <p className="lead">Download the latest build, then ask the admin for your scan code. Questions, false positives or bug reports — message the developer on Discord.</p>
+              <p className="lead">Download the latest build, then ask the admin for your scan code. Questions, false positives or bug reports — message the admin on Discord.</p>
               <div className="hero__actions">
                 <DownloadButton />
               </div>
@@ -256,7 +256,7 @@ function ContactCard() {
         </span>
         <span>
           <b>{contact.username}</b>
-          <small>Developer · VDID Script Checker</small>
+          <small>Admin · VDID Script Checker</small>
         </span>
       </div>
       <div className="c-contact__actions">
